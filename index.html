@@ -4,705 +4,764 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="AK-RAPPER48 STUDIO — Independent online music studio based in AJK, Pakistan. Original commercial music.">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="AK-RAPPER48 STUDIO - Independent online music studio based in AJK, Pakistan. Original commercial music for a worldwide audience.">
 <title>AK-RAPPER48 STUDIO | Official Website</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root {
-  --bg:#080808;
-  --panel:#141414;
-  --red:#ed202b;
-  --white:#f5f5f5;
-  --muted:#999;
+:root{
+ --gold:#d6ad55;
+ --lightgold:#f4d58b;
+ --black:#090909;
+ --dark:#111;
+ --grey:#aaa;
+ --white:#fff;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--black);
+ color:var(--white);
+ font-family:'Montserrat',sans-serif;
+ overflow-x:hidden;
 }
-a {color:inherit;text-decoration:none}
-button {cursor:pointer;font:inherit}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1150px;margin:auto}
+.gold{color:var(--gold)}
+.small-title{
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:11px;
+ font-weight:700;
+ text-transform:uppercase;
+}
+.section-title{
+ font-family:'Cinzel',serif;
+ font-size:clamp(28px,5vw,43px);
+ margin:12px 0;
+}
+.section-text{
+ color:var(--grey);
+ line-height:1.9;
+ font-size:14px;
+}
+section{padding:85px 0}
 
-/* LOADING SCREEN */
-#loading {
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:#050505;
-  display:grid;
-  place-items:center;
-  transition:.5s;
+/* HEADER */
+header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(8,8,8,.96);
+ border-bottom:1px solid rgba(214,173,85,.2);
 }
-#loading.hide {opacity:0;pointer-events:none}
-.loadbox {text-align:center}
-.brand {
-  font-size:65px;
-  font-weight:900;
-  font-style:italic;
+.nav{
+ min-height:76px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
 }
-.brand span {color:var(--red)}
-.studio {
-  letter-spacing:9px;
-  margin-top:8px;
+.logo{
+ font-family:'Cinzel',serif;
+ color:var(--gold);
+ font-weight:800;
+ font-size:19px;
+ letter-spacing:1px;
 }
-.tag {
-  color:#777;
-  font-size:11px;
-  letter-spacing:3px;
+.logo span{
+ display:block;
+ color:#aaa;
+ font:9px 'Montserrat',sans-serif;
+ letter-spacing:5px;
+ margin-top:4px;
 }
-.bar {
-  width:250px;
-  height:5px;
-  background:#292929;
-  margin:55px auto 15px;
-  border-radius:20px;
-  overflow:hidden;
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:25px;
 }
-.bar i {
-  display:block;
-  height:100%;
-  width:0;
-  background:var(--red);
-  animation:load 1.5s forwards;
+.nav-links a{
+ font-size:11px;
+ color:#ddd;
+ transition:.3s;
 }
-@keyframes load {to{width:100%}}
-
-/* NAVIGATION */
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#090909ed;
-  border-bottom:1px solid #292929;
-}
-nav {
-  max-width:1100px;
-  margin:auto;
-  padding:17px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.logo {font-size:19px;font-weight:bold}
-.logo span {color:var(--red)}
-.links {display:flex;gap:25px;font-size:14px}
-.links a:hover {color:var(--red)}
-.menu {
-  display:none;
-  background:none;
-  border:0;
-  color:white;
-  font-size:25px;
+.nav-links a:hover{color:var(--gold)}
+.menu-btn{
+ display:none;
+ background:none;
+ color:var(--gold);
+ border:1px solid var(--gold);
+ padding:8px 12px;
+ font-size:19px;
+ cursor:pointer;
 }
 
 /* HERO */
-.hero {
-  max-width:1100px;
-  margin:auto;
-  padding:80px 25px;
-  min-height:380px;
-  background:
-  radial-gradient(ellipse at 80% 50%,#5b1015,#20090b 30%,#080808 75%);
+.hero{
+ min-height:650px;
+ display:flex;
+ align-items:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 40%,#392b13 0%,#17120a 30%,#090909 72%);
 }
-.eyebrow {
-  color:#ff5961;
-  letter-spacing:4px;
-  font-size:12px;
+.hero:before,.hero:after{
+ content:"";
+ position:absolute;
+ width:350px;
+ height:350px;
+ border:1px solid rgba(214,173,85,.13);
+ border-radius:50%;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
 }
-h1 {
-  font-size:clamp(42px,8vw,78px);
-  line-height:1;
-  margin:20px 0;
+.hero:after{
+ width:500px;
+ height:500px;
 }
-h1 span {color:var(--red)}
-.hero p {
-  color:#bbb;
-  max-width:570px;
-  line-height:1.8;
+.hero-content{position:relative;z-index:2;width:100%}
+.hero-label{
+ color:var(--gold);
+ letter-spacing:6px;
+ font-size:11px;
+ margin-bottom:25px;
 }
-.btn {
-  padding:12px 20px;
-  border:1px solid #555;
-  background:transparent;
-  color:white;
-  border-radius:30px;
-  display:inline-block;
-  margin:12px 7px 0 0;
+.hero h1{
+ font-family:'Cinzel',serif;
+ font-size:clamp(35px,8vw,76px);
+ line-height:1.2;
+ color:var(--lightgold);
+ text-shadow:0 5px 30px #000;
 }
-.btn.primary {
-  background:var(--red);
-  border-color:var(--red);
+.hero h2{
+ font-size:clamp(13px,2.5vw,19px);
+ letter-spacing:5px;
+ margin-top:18px;
+ font-weight:400;
 }
-
-/* SECTIONS */
-.wrap {
-  max-width:1100px;
-  margin:auto;
-  padding:35px 20px;
+.hero p{
+ color:#bbb;
+ font-size:13px;
+ line-height:2;
+ max-width:570px;
+ margin:25px auto;
 }
-h2 {font-size:25px}
-.underline {
-  width:45px;
-  height:3px;
-  background:var(--red);
+.gold-button{
+ display:inline-block;
+ padding:14px 27px;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:2px;
+ transition:.3s;
 }
-
-/* SONG LIST */
-.song {
-  display:grid;
-  grid-template-columns:58px 1fr auto auto;
-  align-items:center;
-  gap:14px;
-  background:var(--panel);
-  padding:12px;
-  margin:10px 0;
-  border:1px solid #292929;
-  border-radius:12px;
+.gold-button:hover{
+ background:var(--gold);
+ color:#080808;
 }
-.cover {
-  width:58px;
-  height:58px;
-  object-fit:cover;
-  border-radius:8px;
-}
-.songname {font-weight:bold}
-.meta {font-size:12px;color:#999;margin-top:5px}
-.play {
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  border:1px solid #555;
-  background:#222;
-  color:white;
-}
-.play.active {
-  background:var(--red);
-}
-.empty {
-  text-align:center;
-  padding:35px;
-  border:1px dashed #444;
-  color:#999;
+.hero-location{
+ color:#888;
+ font-size:10px;
+ letter-spacing:3px;
+ margin-top:35px;
 }
 
 /* ABOUT */
-.aboutgrid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
 }
-.info {
-  background:var(--panel);
-  border:1px solid #292929;
-  border-radius:12px;
-  padding:22px;
+.about-box{
+ border:1px solid rgba(214,173,85,.35);
+ padding:38px;
+ background:linear-gradient(145deg,#17130c,#0c0c0c);
+ text-align:center;
 }
-.info p {
-  color:#aaa;
-  line-height:1.8;
+.about-symbol{
+ font-family:'Cinzel',serif;
+ color:var(--gold);
+ font-size:75px;
+ margin-bottom:15px;
+}
+.about-box h3{
+ font-family:'Cinzel',serif;
+ color:var(--lightgold);
+ font-size:19px;
+}
+.about-box p{
+ color:#999;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-top:12px;
+}
+.about-copy p{margin-top:18px}
+
+/* STUDIO FACTS */
+.facts{
+ background:#101010;
+ border-top:1px solid #292116;
+ border-bottom:1px solid #292116;
+}
+.fact-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+ text-align:center;
+}
+.fact{
+ padding:25px 10px;
+}
+.fact h3{
+ color:var(--gold);
+ font-family:'Cinzel',serif;
+ font-size:19px;
+ margin-bottom:12px;
+}
+.fact p{font-size:11px;color:#999;line-height:1.8}
+
+/* FOUNDER */
+.founder{
+ text-align:center;
+ background:radial-gradient(ellipse at center,#211a0e,#090909 70%);
+}
+.founder-card{
+ max-width:650px;
+ margin:35px auto 0;
+ padding:40px 20px;
+ border:1px solid rgba(214,173,85,.4);
+}
+.founder-name{
+ color:var(--lightgold);
+ font-family:'Cinzel',serif;
+ font-size:clamp(25px,5vw,38px);
+ margin:15px 0;
+}
+.founder-role{
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:11px;
 }
 
-/* PLAYER */
-#player {
-  position:sticky;
-  bottom:0;
-  background:#151515ee;
-  padding:12px;
-  display:none;
-  border-top:1px solid #444;
+/* MUSIC */
+.music{background:#0d0d0d}
+.center{text-align:center}
+.genre-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+ margin-top:40px;
 }
-#player.show {display:block}
-.playerinner {
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+.genre{
+ padding:27px 10px;
+ text-align:center;
+ border:1px solid #302719;
+ background:#121212;
+ transition:.3s;
 }
-#player audio {width:55%}
+.genre:hover{
+ border-color:var(--gold);
+ transform:translateY(-5px);
+}
+.genre-icon{
+ color:var(--gold);
+ font-size:25px;
+ margin-bottom:13px;
+}
+.genre h3{
+ font-size:12px;
+ letter-spacing:1px;
+ font-weight:600;
+}
+.genre p{
+ color:#777;
+ font-size:10px;
+ margin-top:9px;
+}
 
-/* ADMIN */
-#admin {
-  display:none;
-  background:var(--panel);
-  padding:22px;
-  border:1px solid #333;
-  border-radius:14px;
-  margin:25px auto;
-  max-width:700px;
+/* RELEASES */
+.releases{background:#090909}
+.release-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+ margin-top:40px;
 }
-#admin.show {display:block}
-.fields {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+.release{
+ background:#141414;
+ border:1px solid #292116;
+ overflow:hidden;
+ transition:.3s;
 }
-.field {
-  display:flex;
-  flex-direction:column;
-  gap:7px;
+.release:hover{border-color:var(--gold)}
+.release-art{
+ height:175px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ background:linear-gradient(135deg,#332713,#111);
+ color:var(--lightgold);
+ font-family:'Cinzel',serif;
+ font-size:23px;
+ padding:15px;
 }
-.field.full {grid-column:1/-1}
-.field label {font-size:12px;color:#aaa}
-.field input,.field select {
-  padding:12px;
-  color:white;
-  background:#080808;
-  border:1px solid #444;
-  border-radius:8px;
+.release-info{padding:20px}
+.release-info h3{
+ font-family:'Cinzel',serif;
+ font-size:16px;
+ color:var(--lightgold);
 }
-.hidden {display:none!important}
-.status {color:#aaa;font-size:13px;margin-top:12px}
+.release-info p{
+ font-size:10px;
+ color:#999;
+ margin:10px 0 18px;
+}
+.release-link{
+ display:inline-block;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2px;
+ border-bottom:1px solid var(--gold);
+ padding-bottom:5px;
+}
+.release-note{
+ margin-top:25px;
+ font-size:11px;
+ color:#888;
+ line-height:1.8;
+}
+
+/* IDENTITY */
+.identity{
+ background:#111;
+ text-align:center;
+}
+.identity-inner{
+ max-width:750px;
+ margin:auto;
+ border:1px solid rgba(214,173,85,.35);
+ padding:45px 25px;
+}
+.identity-inner h3{
+ font-family:'Cinzel',serif;
+ color:var(--lightgold);
+ font-size:24px;
+ margin:15px 0;
+}
+.identity-inner p{
+ color:#aaa;
+ font-size:13px;
+ line-height:2;
+}
+
+/* SOCIAL */
+.social-grid{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:15px;
+ margin-top:35px;
+}
+.social-link{
+ min-width:180px;
+ padding:17px;
+ border:1px solid #4b3b20;
+ color:var(--lightgold);
+ font-size:11px;
+ letter-spacing:1px;
+ transition:.3s;
+}
+.social-link:hover{
+ background:var(--gold);
+ color:#090909;
+}
 
 /* FOOTER */
-footer {
-  text-align:center;
-  padding:30px;
-  border-top:1px solid #292929;
-  color:#888;
-  font-size:12px;
+footer{
+ background:#050505;
+ border-top:1px solid #332719;
+ padding:35px 0;
+ text-align:center;
 }
-.social {
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  margin:18px;
+.footer-logo{
+ font-family:'Cinzel',serif;
+ font-size:20px;
+ color:var(--gold);
+}
+footer p{
+ color:#777;
+ font-size:10px;
+ line-height:2;
+ margin-top:12px;
+}
+.back-top{
+ display:inline-block;
+ color:var(--gold);
+ font-size:11px;
+ margin-top:15px;
 }
 
-@media(max-width:650px) {
-  .menu {display:block}
-  .links {
-    display:none;
-    position:absolute;
-    top:55px;
-    left:0;
-    right:0;
-    background:#111;
-    padding:20px;
-    flex-direction:column;
-  }
-  .links.open {display:flex}
-  .hero {padding:55px 20px}
-  .aboutgrid,.fields {grid-template-columns:1fr}
-  .field.full {grid-column:auto}
-  .song {grid-template-columns:48px 1fr auto}
-  .cover {width:48px;height:48px}
-  #player audio {width:100%}
-  .playerinner {flex-wrap:wrap}
+/* ANIMATION */
+.reveal{
+ opacity:0;
+ transform:translateY(25px);
+ transition:opacity .7s,transform .7s;
+}
+.reveal.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* MOBILE */
+@media(max-width:800px){
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:76px;
+  left:0;
+  width:100%;
+  background:#090909;
+  padding:25px;
+  flex-direction:column;
+  gap:23px;
+  border-bottom:1px solid var(--gold);
+ }
+ .nav-links.active{display:flex}
+ .about-grid{grid-template-columns:1fr;gap:30px}
+ .genre-grid{grid-template-columns:repeat(2,1fr)}
+ .release-grid{grid-template-columns:1fr 1fr}
+ .hero{min-height:570px}
+}
+@media(max-width:480px){
+ .container{width:91%}
+ section{padding:65px 0}
+ .logo{font-size:15px}
+ .hero h2{letter-spacing:3px}
+ .fact-grid{grid-template-columns:1fr}
+ .fact{padding:15px}
+ .release-grid{grid-template-columns:1fr}
+ .release-art{height:155px}
+ .about-box{padding:30px 15px}
+ .identity-inner{padding:35px 18px}
+ .social-link{width:100%}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOADING -->
-<div id="loading">
-  <div class="loadbox">
-    <div class="brand">AK<span>⚡</span></div>
-    <div class="studio">RAPPER48 STUDIO</div>
-    <p class="tag">MUSIC • RAP • VIDEOS • LIFE</p>
-    <div class="bar"><i></i></div>
-    <p>Loading... Something original is coming.</p>
-  </div>
-</div>
-
-<!-- NAVIGATION -->
+<!-- HEADER -->
 <header>
-<nav>
-  <a class="logo" href="#home">
-    AK<span>-</span>RAPPER48 STUDIO
+ <div class="container nav">
+  <a href="#home" class="logo">
+   AK-RAPPER48
+   <span>STUDIO</span>
   </a>
-  <button class="menu" id="menuBtn">☰</button>
-  <div class="links" id="navLinks">
-    <a href="#home">Home</a>
-    <a href="#songs">Songs</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="#admin" id="adminNav">Studio Admin</a>
-  </div>
-</nav>
+
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#home" onclick="closeMenu()">HOME</a>
+   <a href="#about" onclick="closeMenu()">ABOUT</a>
+   <a href="#founder" onclick="closeMenu()">FOUNDER</a>
+   <a href="#music" onclick="closeMenu()">MUSIC</a>
+   <a href="#releases" onclick="closeMenu()">RELEASES</a>
+   <a href="#social" onclick="closeMenu()">SOCIAL</a>
+  </nav>
+ </div>
 </header>
 
-<!-- HOME -->
-<main id="home">
-<section class="hero">
-  <div class="eyebrow">INDEPENDENT ONLINE MUSIC STUDIO</div>
-  <h1>MUSIC. <span>RAP.</span><br>LIFE.</h1>
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="container hero-content">
+  <div class="hero-label">INDEPENDENT MUSIC LABEL</div>
+  <h1>AK-RAPPER48<br>STUDIO</h1>
+  <h2>ONE STUDIO. ORIGINAL MUSIC.</h2>
   <p>
-    Feel the fire. Hear the story.
-    Welcome to AK-RAPPER48 STUDIO.
-    Original commercial music created in
-    Azad Jammu & Kashmir, Pakistan.
+   A private and independent online music studio
+   creating original commercial music for a worldwide audience.
   </p>
-  <a class="btn primary" href="#songs">▶ Explore Music</a>
-  <a class="btn" href="#about">Discover Studio →</a>
-</section>
-
-<!-- SONGS -->
-<section class="wrap" id="songs">
-  <h2>Latest Songs</h2>
-  <div class="underline"></div>
-  <p id="songCount">0 Tracks</p>
-  <div id="songList">
-    <div class="empty">New music coming soon.</div>
-  </div>
+  <a href="#about" class="gold-button">DISCOVER OUR STUDIO</a>
+  <div class="hero-location">AJK, PAKISTAN · OPERATING WORLDWIDE</div>
+ </div>
 </section>
 
 <!-- ABOUT -->
-<section class="wrap" id="about">
-  <h2>About AK-RAPPER48 STUDIO</h2>
-  <div class="underline"></div>
-
-  <div class="aboutgrid">
-    <div class="info">
-      <h3>Based in AJK, Pakistan</h3>
-      <p>
-        AK-RAPPER48 STUDIO is an independent
-        online music studio based in
-        Azad Jammu & Kashmir (AJK), Pakistan.
-        Our music is created here and shared
-        with listeners online worldwide.
-      </p>
-    </div>
-
-    <div class="info">
-      <h3>Our Music Production</h3>
-      <p>
-        We produce our own original commercial
-        songs. Our focus includes music,
-        rap and original creative productions.
-        We are not a public music-upload platform.
-      </p>
-    </div>
+<section id="about">
+ <div class="container about-grid">
+  <div class="about-copy reveal">
+   <div class="small-title">WHO WE ARE</div>
+   <h2 class="section-title">About <span class="gold">Our Studio</span></h2>
+   <p class="section-text">
+    AK-RAPPER48 STUDIO is a private and independent
+    online music production studio based in Azad Jammu
+    & Kashmir (AJK), Pakistan.
+   </p>
+   <p class="section-text">
+    Our studio creates original commercial music for
+    a worldwide audience. We work on our own musical
+    projects and publish through our official brand
+    and social media accounts.
+   </p>
+   <p class="section-text">
+    We do not produce songs for customers, clients,
+    or other people's accounts. Our work is dedicated
+    to our own independent music identity.
+   </p>
   </div>
+
+  <div class="about-box reveal">
+   <div class="about-symbol">AK</div>
+   <h3>ORIGINAL MUSIC</h3>
+   <p>INDEPENDENT · CREATIVE · WORLDWIDE</p>
+  </div>
+ </div>
 </section>
 
-<!-- CONTACT -->
-<section class="wrap" id="contact">
-  <h2>Connect With Us</h2>
-  <div class="underline"></div>
-
-  <div class="info">
-    <p>Follow AK-RAPPER48 STUDIO for original releases.</p>
-    <div class="social">
-      <a href="https://www.youtube.com/@AK-RAPPER48">YouTube</a>
-      <a href="https://www.instagram.com/Xrehman__ali/">Instagram</a>
-      <a href="https://www.tiktok.com/@Xrehman__ali">TikTok</a>
-    </div>
-    <p style="text-align:center">
-      Online Worldwide • Based in AJK, Pakistan
-    </p>
+<!-- FACTS -->
+<section class="facts">
+ <div class="container fact-grid">
+  <div class="fact reveal">
+   <h3>AJK, PAKISTAN</h3>
+   <p>Our studio's home location</p>
   </div>
+  <div class="fact reveal">
+   <h3>WORLDWIDE</h3>
+   <p>Online music presence</p>
+  </div>
+  <div class="fact reveal">
+   <h3>INDEPENDENT</h3>
+   <p>Privately operated studio</p>
+  </div>
+ </div>
 </section>
 
-<!-- ADMIN -->
-<section id="admin">
-  <h2>Studio Admin</h2>
+<!-- FOUNDER -->
+<section class="founder" id="founder">
+ <div class="container reveal">
+  <div class="small-title">THE PERSON BEHIND THE STUDIO</div>
+  <h2 class="section-title">Studio <span class="gold">Leadership</span></h2>
 
-  <div id="loginArea">
-    <div class="fields">
-      <div class="field">
-        <label>Admin Email</label>
-        <input id="email" type="email">
-      </div>
-      <div class="field">
-        <label>Password</label>
-        <input id="password" type="password">
-      </div>
-    </div>
-    <button class="btn primary" id="loginBtn">Admin Login</button>
+  <div class="founder-card">
+   <div class="about-symbol">RA</div>
+   <div class="founder-role">FOUNDER & CEO</div>
+   <div class="founder-name">Rehman Ali</div>
+   <p class="section-text">
+    Founder and creative leader of AK-RAPPER48 STUDIO.
+    Building an independent music identity from AJK,
+    Pakistan, for a worldwide audience.
+   </p>
   </div>
-
-  <div id="uploadArea" class="hidden">
-    <div class="fields">
-      <div class="field">
-        <label>Song Title</label>
-        <input id="title" maxlength="80">
-      </div>
-      <div class="field">
-        <label>Genre</label>
-        <select id="genre">
-          <option>Rap</option>
-          <option>Punjabi</option>
-          <option>Urdu</option>
-          <option>Romantic</option>
-          <option>Pop</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Release Year</label>
-        <input id="year" type="number" value="2026">
-      </div>
-      <div class="field">
-        <label>Song Cover</label>
-        <input id="cover" type="file" accept="image/*">
-      </div>
-      <div class="field full">
-        <label>Audio File</label>
-        <input id="audioFile" type="file" accept=".mp3,.wav,.m4a,audio/*">
-      </div>
-    </div>
-
-    <button class="btn primary" id="uploadBtn">Upload Song</button>
-    <button class="btn" id="logoutBtn">Logout</button>
-  </div>
-  <p class="status" id="adminStatus"></p>
+ </div>
 </section>
-</main>
 
-<!-- AUDIO PLAYER -->
-<div id="player">
-  <div class="playerinner">
-    <div>
-      <strong id="nowTitle">Select a Song</strong>
-      <p>AK-RAPPER48 STUDIO</p>
-    </div>
-    <audio id="audio" controls controlsList="nodownload noplaybackrate" preload="none"></audio>
+<!-- MUSIC GENRES -->
+<section class="music" id="music">
+ <div class="container center">
+  <div class="small-title">OUR CREATIVE DIRECTION</div>
+  <h2 class="section-title">Music <span class="gold">Universe</span></h2>
+  <p class="section-text">
+   Different sounds. Different moods. One independent studio.
+  </p>
+
+  <div class="genre-grid">
+   <div class="genre reveal">
+    <div class="genre-icon">♫</div>
+    <h3>HIP-HOP</h3>
+    <p>Modern rap sounds</p>
+   </div>
+   <div class="genre reveal">
+    <div class="genre-icon">♪</div>
+    <h3>PUNJABI</h3>
+    <p>Punjabi music</p>
+   </div>
+   <div class="genre reveal">
+    <div class="genre-icon">♬</div>
+    <h3>URDU</h3>
+    <p>Urdu compositions</p>
+   </div>
+   <div class="genre reveal">
+    <div class="genre-icon">♫</div>
+    <h3>ROMANTIC</h3>
+    <p>Melodic love songs</p>
+   </div>
+   <div class="genre reveal">
+    <div class="genre-icon">♩</div>
+    <h3>PARTY</h3>
+    <p>Club and dance music</p>
+   </div>
+   <div class="genre reveal">
+    <div class="genre-icon">♪</div>
+    <h3>QAWALI</h3>
+    <p>Traditional inspiration</p>
+   </div>
+   <div class="genre reveal">
+    <div class="genre-icon">♬</div>
+    <h3>BOLLYWOOD</h3>
+    <p>Cinematic music</p>
+   </div>
+   <div class="genre reveal">
+    <div class="genre-icon">♫</div>
+    <h3>EXPERIMENTAL</h3>
+    <p>New musical ideas</p>
+   </div>
   </div>
-</div>
+ </div>
+</section>
 
+<!-- RELEASES -->
+<section class="releases" id="releases">
+ <div class="container center">
+  <div class="small-title">OFFICIAL MUSIC</div>
+  <h2 class="section-title">Latest <span class="gold">Releases</span></h2>
+  <p class="section-text">
+   Discover music released through our official YouTube channel.
+  </p>
+
+  <div class="release-grid">
+
+   <!-- SONG 1: Replace # with your YouTube song link -->
+   <div class="release reveal">
+    <div class="release-art">YOUR<br>MUSIC</div>
+    <div class="release-info">
+     <h3>Song Title 01</h3>
+     <p>AK-RAPPER48 STUDIO</p>
+     <a href="#" class="release-link">LISTEN NOW ↗</a>
+    </div>
+   </div>
+
+   <!-- SONG 2 -->
+   <div class="release reveal">
+    <div class="release-art">ORIGINAL<br>SOUND</div>
+    <div class="release-info">
+     <h3>Song Title 02</h3>
+     <p>AK-RAPPER48 STUDIO</p>
+     <a href="#" class="release-link">LISTEN NOW ↗</a>
+    </div>
+   </div>
+
+   <!-- SONG 3 -->
+   <div class="release reveal">
+    <div class="release-art">NEW<br>RELEASE</div>
+    <div class="release-info">
+     <h3>Song Title 03</h3>
+     <p>AK-RAPPER48 STUDIO</p>
+     <a href="#" class="release-link">LISTEN NOW ↗</a>
+    </div>
+   </div>
+
+  </div>
+
+  <p class="release-note">
+   Replace the sample song titles and # links with your
+   actual released song names and YouTube URLs.
+  </p>
+
+  <a href="https://www.youtube.com/@AK-RAPPER48"
+     target="_blank" rel="noopener"
+     class="gold-button" style="margin-top:30px">
+     VISIT OFFICIAL YOUTUBE
+  </a>
+ </div>
+</section>
+
+<!-- STUDIO IDENTITY -->
+<section class="identity">
+ <div class="container">
+  <div class="identity-inner reveal">
+   <div class="small-title">OUR IDENTITY</div>
+   <h3>One Studio.<br><span class="gold">Original Music.</span></h3>
+   <p>
+    AK-RAPPER48 STUDIO is an independent private music
+    brand. We create and release original commercial
+    music exclusively for our own brand and official accounts.
+   </p>
+   <p>
+    Based in Azad Jammu & Kashmir, Pakistan.<br>
+    Operating Online — Worldwide.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- SOCIAL LINKS -->
+<section id="social">
+ <div class="container center">
+  <div class="small-title">CONNECT WITH OUR BRAND</div>
+  <h2 class="section-title">Official <span class="gold">Platforms</span></h2>
+  <p class="section-text">
+   Follow AK-RAPPER48 STUDIO through our official platforms.
+  </p>
+
+  <div class="social-grid">
+   <a class="social-link"
+      href="https://www.youtube.com/@AK-RAPPER48"
+      target="_blank" rel="noopener">
+      YOUTUBE — AK-RAPPER48 ↗
+   </a>
+
+   <a class="social-link"
+      href="https://www.instagram.com/Xrehman__ali/"
+      target="_blank" rel="noopener">
+      INSTAGRAM — XRehman__ali ↗
+   </a>
+
+   <div class="social-link">
+      TIKTOK — AK-RAPPER48 STUDIO
+   </div>
+  </div>
+  <p class="release-note">
+   TikTok profile link can be added when the exact profile username is available.
+  </p>
+ </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  <p>© 2026 AK-RAPPER48 STUDIO</p>
-  <p>Original Music • AJK, Pakistan • Online Worldwide</p>
+ <div class="container">
+  <div class="footer-logo">AK-RAPPER48 STUDIO</div>
+  <p>ONE STUDIO. ORIGINAL MUSIC. UNLIMITED CREATIVITY.</p>
+  <p>Founder & CEO: Rehman Ali</p>
+  <p>AJK, Pakistan · Operating Online Worldwide</p>
+  <p>© <span id="year"></span> AK-RAPPER48 STUDIO. All Rights Reserved.</p>
+  <a href="#home" class="back-top">BACK TO TOP ↑</a>
+ </div>
 </footer>
 
-<script type="module">
-import {createClient}
-from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-/* ADD YOUR SUPABASE DETAILS HERE */
-const SUPABASE_URL = 'PASTE_SUPABASE_PROJECT_URL_HERE';
-const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_KEY_HERE';
-const BUCKET = 'studio-music';
-
-const configured =
-  SUPABASE_URL.startsWith('https://') &&
-  !SUPABASE_URL.includes('PASTE_') &&
-  !SUPABASE_ANON_KEY.includes('PASTE_');
-
-const supabase = configured
-  ? createClient(SUPABASE_URL,SUPABASE_ANON_KEY)
-  : null;
-
-const $ = id => document.getElementById(id);
-let currentUser = null;
-
-setTimeout(() => $('loading').classList.add('hide'),1650);
-
-$('menuBtn').onclick = () =>
-  $('navLinks').classList.toggle('open');
-
-$('adminNav').onclick = () => {
-  $('admin').classList.add('show');
-};
-
-function status(message) {
-  $('adminStatus').textContent = message;
+<script>
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("active");
+}
+function closeMenu(){
+ document.getElementById("navLinks").classList.remove("active");
 }
 
-function setLoggedIn(user) {
-  currentUser = user;
-  $('loginArea').classList.toggle('hidden',!!user);
-  $('uploadArea').classList.toggle('hidden',!user);
-}
+document.getElementById("year").textContent =
+ new Date().getFullYear();
 
-async function loadSongs() {
-  if(!supabase) {
-    $('songList').innerHTML =
-      '<div class="empty">Music system setup is pending.</div>';
-    return;
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
   }
+ });
+},{threshold:0.12});
 
-  const {data,error} = await supabase
-    .from('songs')
-    .select('*')
-    .order('created_at',{ascending:false});
-
-  if(error) {
-    $('songList').textContent = 'Unable to load songs.';
-    return;
-  }
-
-  $('songCount').textContent = data.length+' Tracks';
-  $('songList').innerHTML = '';
-
-  if(!data.length) {
-    $('songList').innerHTML =
-      '<div class="empty">New music coming soon.</div>';
-    return;
-  }
-
-  data.forEach(song => {
-    const row = document.createElement('div');
-    row.className = 'song';
-
-    const img = document.createElement('img');
-    img.className = 'cover';
-    img.alt = 'Song cover';
-    img.src = song.cover_url ||
-      'https://placehold.co/100x100/151515/ed202b?text=AK';
-
-    const info = document.createElement('div');
-
-    const name = document.createElement('div');
-    name.className = 'songname';
-    name.textContent = song.title;
-
-    const meta = document.createElement('div');
-    meta.className = 'meta';
-    meta.textContent =
-      song.genre+' • '+song.release_year;
-
-    info.append(name,meta);
-
-    const btn = document.createElement('button');
-    btn.className = 'play';
-    btn.textContent = '▶';
-
-    btn.onclick = () => playSong(song,btn);
-
-    row.append(img,info,btn);
-    $('songList').append(row);
-  });
-}
-
-async function playSong(song,button) {
-  const {data} = supabase.storage
-    .from(BUCKET)
-    .getPublicUrl(song.audio_path);
-
-  $('audio').src = data.publicUrl;
-  $('nowTitle').textContent = song.title;
-  $('player').classList.add('show');
-
-  document.querySelectorAll('.play')
-    .forEach(b => b.classList.remove('active'));
-
-  button.classList.add('active');
-
-  try {
-    await $('audio').play();
-  } catch(error) {
-    status('Press play in the audio player.');
-  }
-}
-
-$('loginBtn').onclick = async () => {
-  if(!supabase) {
-    alert('Please configure Supabase first.');
-    return;
-  }
-
-  const {data,error} = await supabase.auth
-    .signInWithPassword({
-      email:$('email').value,
-      password:$('password').value
-    });
-
-  if(error) {
-    alert('Login failed. Check your details.');
-    return;
-  }
-
-  setLoggedIn(data.user);
-  status('Admin logged in successfully.');
-};
-
-$('logoutBtn').onclick = async () => {
-  await supabase.auth.signOut();
-  setLoggedIn(null);
-  status('Logged out.');
-};
-
-$('uploadBtn').onclick = async () => {
-  if(!supabase || !currentUser) return;
-
-  const title = $('title').value.trim();
-  const file = $('audioFile').files[0];
-  const cover = $('cover').files[0];
-
-  if(!title || !file) {
-    status('Enter song title and select audio.');
-    return;
-  }
-
-  if(file.size > 40*1024*1024) {
-    status('Audio file must be below 40 MB.');
-    return;
-  }
-
-  $('uploadBtn').disabled = true;
-  status('Uploading song...');
-
-  try {
-    const audioPath =
-      currentUser.id+'/'+Date.now()+'-'+
-      file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-
-    let {error} = await supabase.storage
-      .from(BUCKET)
-      .upload(audioPath,file);
-
-    if(error) throw error;
-
-    let coverUrl = null;
-
-    if(cover) {
-      const coverPath =
-        currentUser.id+'/'+Date.now()+'-'+
-        cover.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-
-      const result = await supabase.storage
-        .from(BUCKET)
-        .upload(coverPath,cover);
-
-      if(result.error) throw result.error;
-
-      coverUrl = supabase.storage
-        .from(BUCKET)
-        .getPublicUrl(coverPath).data.publicUrl;
-    }
-
-    const result = await supabase.from('songs').insert({
-      title,
-      genre:$('genre').value,
-      release_year:Number($('year').value),
-      audio_path:audioPath,
-      cover_url:coverUrl,
-      owner_id:currentUser.id
-    });
-
-    if(result.error) throw result.error;
-
-    status('Song published successfully!');
-    $('title').value = '';
-    $('audioFile').value = '';
-    $('cover').value = '';
-
-    await loadSongs();
-
-  } catch(error) {
-    status('Upload error: '+error.message);
-  } finally {
-    $('uploadBtn').disabled = false;
-  }
-};
-
-if(supabase) {
-  const {data} = await supabase.auth.getSession();
-  setLoggedIn(data.session?.user || null);
-
-  supabase.auth.onAuthStateChange(
-    (_event,session) => setLoggedIn(session?.user || null)
-  );
-}
-
-loadSongs();
+document.querySelectorAll(".reveal").forEach(item=>{
+ observer.observe(item);
+});
 </script>
 
 </body>
